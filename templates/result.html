@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Resume Analysis Report</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="result-container">
+
+    <h1 class="result-title">
+        🤖 AI Resume Assistant
+    </h1>
+
+    <h2 align="center">
+        Resume Analysis Report
+    </h2>
+
+    <div class="info-card">
+
+        <div class="info-row">
+            <span class="label">👤 Name</span>
+            <span class="value">{{ name }}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">📧 Email</span>
+            <span class="value">{{ email }}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">📱 Phone</span>
+            <span class="value">{{ phone }}</span>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h2>🟢 ATS Score</h2>
+
+    <div class="score-box">
+
+        <h1>{{ match_percentage }}%</h1>
+
+        <h3 class="rating">{{ rating }}</h3>
+
+        <div class="progress">
+
+            <!-- Fixed -->
+            <div class="progress-bar"
+                 style="width: {{ match_percentage }}%;"></div>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h2>⭐ AI Resume Rating</h2>
+
+    <div class="rating-card">
+
+        <h1 style="color:{{ rating_color }};">
+
+            {{ rating }}
+
+        </h1>
+
+    </div>
+
+    <hr>
+
+    <h2>📊 Skills Analytics</h2>
+
+    <div class="chart-card">
+
+        <canvas id="skillChart"></canvas>
+
+    </div>
+
+    <hr>
+
+    <h2>💼 Resume Skills</h2>
+
+    {% for skill in found_skills %}
+
+        <span class="skill-box">{{ skill }}</span>
+
+    {% endfor %}
+
+    <hr>
+
+    <h2>✅ Matched Skills</h2>
+
+    {% for skill in matched_skills %}
+
+        <span class="match-box">{{ skill }}</span>
+
+    {% endfor %}
+
+    <hr>
+
+    <h2>❌ Missing Skills</h2>
+
+    {% for skill in missing_skills %}
+
+        <span class="missing-box">{{ skill }}</span>
+
+    {% endfor %}
+
+    <hr>
+
+    <h2>💡 AI Suggestions</h2>
+
+    {% for suggestion in suggestions %}
+
+        <div class="suggestion">
+
+            {{ suggestion }}
+
+        </div>
+
+    {% endfor %}
+
+    <hr>
+
+    <h2>📋 Resume Sections</h2>
+
+    {% for section, present in sections.items() %}
+
+        {% if present %}
+
+            <div class="section-found">
+                ✅ {{ section }}
+            </div>
+
+        {% else %}
+
+            <div class="section-missing">
+                ❌ {{ section }}
+            </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+    <br><br>
+
+    <center>
+
+        <a href="/download_report">
+            <button>📄 Download PDF Report</button>
+        </a>
+
+        &nbsp;
+
+        <a href="/cover_letter">
+            <button>🤖 AI Cover Letter</button>
+        </a>
+
+        &nbsp;
+
+        <a href="/interview_questions">
+            <button>🎤 Interview Questions</button>
+        </a>
+
+        &nbsp;
+
+        <a href="/dashboard">
+            <button>🏠 Dashboard</button>
+        </a>
+
+    </center>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById('skillChart');
+
+new Chart(ctx, {
+
+    type: 'doughnut',
+
+    data: {
+
+        labels: ['Matched Skills', 'Missing Skills'],
+
+        datasets: [{
+
+            data: [
+                {{ matched_skills|length }},
+                {{ missing_skills|length }}
+            ],
+
+            backgroundColor: [
+                '#28a745',
+                '#dc3545'
+            ]
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                position: 'bottom'
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

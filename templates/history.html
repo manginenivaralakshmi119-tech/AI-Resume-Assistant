@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+
+<h2>🤖 AI Resume Assistant</h2>
+
+<ul>
+<li><a href="/dashboard">Dashboard</a></li>
+<li><a href="/profile">Profile</a></li>
+<li><a href="/logout">Logout</a></li>
+</ul>
+
+</nav>
+
+<div class="container">
+
+<h1>📜 Resume History</h1>
+
+<table>
+
+<tr>
+<th>Job Role</th>
+<th>ATS Score</th>
+<th>Date</th>
+</tr>
+
+{% for item in history %}
+
+<tr>
+
+ <td>{{ item[0] }}</td>
+
+ <td>{{ item[1] }}%</td>
+
+ <td>{{ item[2] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>

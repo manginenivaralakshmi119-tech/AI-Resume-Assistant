@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI-Resume Assistant</h1>
+    <p>Upload your resume and compare it with a job description.</p>
+
+    <form action="/analyze" method="POST" enctype="multipart/form-data">
+
+    <label>Job Role</label><br>
+    <input
+        type="text"
+        name="job_role"
+        placeholder="Example: Python Developer"
+        required>
+
+    <br><br>
+
+    <label>Upload Resume</label><br>
+    <input type="file" name="resume" required>
+
+    <br><br>
+
+    <label>Job Description</label><br><br>
+
+    <textarea
+        name="job_description"
+        rows="10"
+        cols="70"
+        placeholder="Paste Job Description Here..."
+        required></textarea>
+
+    <br><br>
+
+    <button type="submit">
+        Analyze Resume
+    </button>
+
+</form>
+
+</div>
+
+</body>
+</html>

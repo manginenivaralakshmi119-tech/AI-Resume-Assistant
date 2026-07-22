@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <h2>🤖 AI Resume Assistant</h2>
+
+<div class="menu">
+
+    <a href="/">Home</a>
+
+    <a href="/dashboard">Dashboard</a>
+
+    <a href="/profile">Profile</a>
+
+     <a href="/history">History</a>
+
+    <a href="/logout">Logout</a>
+
+</div>
+
+</div>
+
+<h1>Welcome back, {{ username }} 👋</h1>
+
+<p>Your AI Career Dashboard</p>
+
+<div class="stats">
+
+    <div class="stat-card">
+        <h2>{{ total }}</h2>
+        <p>Total Analyses</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ highest }}%</h2>
+        <p>Highest ATS</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ last }}</h2>
+        <p>Last Analysis</p>
+    </div>
+
+</div>
+
+<div class="dashboard-cards">
+
+    <a href="/home" class="card">
+        📄
+        <h3>Analyze Resume</h3>
+    </a>
+
+    <a href="/history" class="card">
+        📜
+        <h3>History</h3>
+    </a>
+
+    <a href="/cover_letter" class="card">
+        🤖
+        <h3>Cover Letter</h3>
+    </a>
+
+    <a href="/profile" class="card">
+        👤
+        <h3>Profile</h3>
+    </a>
+
+</div>
+</div>
+
+</body>
+
+</html>

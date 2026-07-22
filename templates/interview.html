@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Interview Questions</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="result-container">
+
+    <h1>🎤 AI Interview Questions</h1>
+
+    <h2>{{ job_role }}</h2>
+
+    <hr>
+
+    <ol>
+
+    {% for question in questions %}
+
+        <li class="question-box">
+
+            {{ question }}
+
+        </li>
+
+        <br>
+
+    {% endfor %}
+
+    </ol>
+
+    <br><br>
+
+    <center>
+
+        <a href="/dashboard">
+
+            <button>🏠 Dashboard</button>
+
+        </a>
+
+        &nbsp;
+
+        <a href="/cover_letter">
+
+            <button>🤖 Cover Letter</button>
+
+        </a>
+
+        &nbsp;
+
+        <a href="/download_report">
+
+            <button>📄 Download Report</button>
+
+        </a>
+
+    </center>
+
+</div>
+
+</body>
+
+</html>

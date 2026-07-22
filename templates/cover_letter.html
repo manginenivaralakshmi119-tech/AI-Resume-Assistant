@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Cover Letter</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="result-container">
+
+    <h1>🤖 AI Cover Letter</h1>
+
+    <h3>Your AI Generated Cover Letter</h3>
+
+    <textarea rows="20" cols="90" readonly>
+
+{{ cover_letter }}
+
+    </textarea>
+
+    <br><br>
+
+    <center>
+
+        <a href="/dashboard">
+            <button>🏠 Dashboard</button>
+        </a>
+
+        &nbsp;&nbsp;
+
+        <a href="/download_report">
+            <button>📄 Download Report</button>
+        </a>
+
+    </center>
+
+</div>
+
+</body>
+
+</html>

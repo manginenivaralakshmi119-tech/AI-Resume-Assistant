@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>My Profile</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <h2>🤖 AI Resume Assistant</h2>
+
+    <div class="menu">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/profile">Profile</a>
+        <a href="/">Home</a>
+        <a href="/login">Logout</a>
+    </div>
+
+</div>
+
+<div class="profile-container">
+
+    <h1>👤 My Profile</h1>
+
+    <div class="profile-card">
+
+        <p><strong>Username:</strong> {{ username }}</p>
+
+        <p><strong>Email:</strong> {{ email }}</p>
+
+        <p><strong>Total Resume Analysis:</strong> 1</p>
+
+        <p><strong>Highest ATS Score:</strong> 37%</p>
+
+        <p><strong>Member Since:</strong> 2026</p>
+
+        <br>
+
+        <a href="/dashboard">
+            <button>⬅ Back to Dashboard</button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
